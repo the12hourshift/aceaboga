@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ace Aboga helps growing businesses organize projects, improve operations, and build practical systems that make work run smoother.">
+<title>Ace Aboga | Your Operations Partner</title>
+<style>
+:root{
+  --bg:#f7f3ec; --paper:#fffdf9; --ink:#1d2927; --muted:#66716b;
+  --line:#e5ddd1; --accent:#b85b3f; --accent2:#f4e3d9; --dark:#1d2927;
+  --radius:22px; --shadow:0 18px 50px rgba(29,41,39,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(247,243,236,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(223,230,238,.8)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:850;letter-spacing:-.035em;font-size:1rem;display:flex;align-items:center;gap:10px}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--accent);color:#fffdf9;font-size:1.15rem;letter-spacing:-.06em}
+.brand small{font-size:.58rem;letter-spacing:.14em;color:var(--muted);font-weight:800;margin-left:4px}
+nav{display:flex;gap:25px;align-items:center;font-size:.92rem;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.nav-cta{padding:10px 16px;border-radius:999px;background:var(--dark);color:white;font-weight:650}
+.hero{padding:88px 0 72px;position:relative}
+.hero:before{content:"";position:absolute;left:-10vw;top:38px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(184,91,63,.09),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:54px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--accent)}
+h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:.99;letter-spacing:-.065em;margin:20px 0 24px;max-width:760px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:1.17rem;max-width:660px;color:var(--muted);margin:0 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:700;font-size:.94rem;border:1px solid var(--line);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.btn.secondary{background:var(--paper)}
+.hero-panel{background:var(--dark);color:white;padding:30px;border-radius:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-panel:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-100px;top:-100px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.panel-label{color:#e6a98f;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.panel-title{font-size:1.55rem;line-height:1.2;letter-spacing:-.035em;margin:12px 0 24px;max-width:300px}
+.panel-list{display:grid;gap:15px}
+.panel-item{display:flex;gap:13px;align-items:flex-start;color:#e5e6df;font-size:.94rem}
+.panel-item b{display:block;color:white;font-size:1rem}
+.panel-mark{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:rgba(230,169,143,.16);display:grid;place-items:center;color:#e6a98f;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 0 66px}
+.metric{border-top:1px solid var(--line);padding:19px 0 0}
+.metric strong{display:block;font-size:1.7rem;letter-spacing:-.05em}
+.metric span{font-size:.9rem;color:var(--muted)}
+section{padding:76px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:34px}
+.kicker{font-size:.76rem;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;letter-spacing:-.055em;margin:10px 0 0}
+.section-intro{max-width:440px;color:var(--muted);margin:0}
+.about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px}
+.about-note{font-size:1.12rem;color:var(--muted);margin:0}
+.about-note strong{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;min-height:230px}
+.card .num{font-size:.8rem;color:var(--accent);font-weight:800;letter-spacing:.1em}
+.card h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.03em;margin:18px 0 10px}
+.card p{font-size:.94rem;color:var(--muted);margin:0}
+.work{background:#efe8dd}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.case-tag{display:inline-block;font-size:.73rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent2);padding:6px 10px;border-radius:999px}
+.case h3{font-size:1.45rem;line-height:1.2;letter-spacing:-.04em;margin:17px 0 12px}
+.case p{color:var(--muted);margin:0 0 18px}
+.case ul{padding-left:19px;margin:0;color:var(--muted);font-size:.93rem}
+.case li{margin:7px 0}
+.disclaimer{font-size:.82rem;color:var(--muted);margin:20px 0 0}
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.method{border-left:2px solid var(--accent);padding:3px 0 3px 17px}
+.method h3{margin:0 0 7px;font-size:1.05rem}
+.method p{margin:0;color:var(--muted);font-size:.9rem}
+.skills{background:var(--paper);border-top:1px solid var(--line)}
+.skill-wrap{display:flex;flex-wrap:wrap;gap:10px}
+.skill{padding:10px 14px;border:1px solid var(--line);background:#fffdf9;border-radius:999px;color:#33465a;font-size:.9rem;font-weight:650}
+.contact{padding:80px 0}
+.contact-box{background:var(--dark);color:white;border-radius:30px;padding:clamp(30px,6vw,64px);display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.contact-box h2{max-width:650px}
+.contact-box p{color:#c7d4df;max-width:560px}
+.contact-box .btn{background:#f4e3d9;color:var(--dark);border-color:#f4e3d9;white-space:nowrap}
+.contact-box .kicker{color:#9ec6e2}
+footer{padding:26px 0 38px;color:var(--muted);font-size:.84rem;border-top:1px solid var(--line)}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){
+ .hero-grid,.about-grid,.contact-box{grid-template-columns:1fr}
+ .hero{padding-top:60px}
+ .hero-grid{gap:35px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .method-grid{grid-template-columns:repeat(2,1fr)}
+ .section-head{display:block}
+ .section-intro{margin-top:15px}
+}
+@media(max-width:560px){
+ .brand small{display:none}
+ nav{gap:12px} nav a:not(.nav-cta){display:none}
+ .metrics{grid-template-columns:1fr;gap:20px}
+ .cards,.case-grid,.method-grid{grid-template-columns:1fr}
+ section{padding:58px 0}
+ .hero-panel{padding:24px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark">A.</span> ACE ABOGA <small>OPERATIONS PARTNER</small></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Selected Work</a><a href="#contact" class="nav-cta">Connect</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Your Operations Partner</div>
+        <h1>Get your business out of the weeds and into <em>growth.</em></h1>
+        <p class="lead">I help business owners organize projects, strengthen team workflows, and build practical systems—so the business runs with less friction and more clarity.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Let’s talk about your operations</a>
+          <a class="btn secondary" href="#expertise">How I can help</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="panel-label">What changes when we work together</div>
+        <div class="panel-title">A clearer way to run the work behind your business.</div>
+        <div class="panel-list">
+          <div class="panel-item"><span class="panel-mark">01</span><div><b>Operational clarity</b>Make ownership, priorities, and next steps visible.</div></div>
+          <div class="panel-item"><span class="panel-mark">02</span><div><b>Practical systems</b>Build workflows that support real day-to-day work.</div></div>
+          <div class="panel-item"><span class="panel-mark">03</span><div><b>Responsible innovation</b>Use automation and AI with clear controls.</div></div>
+        </div>
+      </aside>
+    </div>
+    <div class="metrics">
+      <div class="metric"><strong>6+ years</strong><span>At Level 9 Virtual, since 2020</span></div>
+      <div class="metric"><strong>Cross-functional</strong><span>Client, project, operations & technical teams</span></div>
+      <div class="metric"><strong>End-to-end</strong><span>From requirements to rollout and review</span></div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div><div class="kicker">Meet your operations partner</div><h2>Good operations give business owners room to grow.</h2></div>
+      <div>
+        <p class="about-note">I’m <strong>Ace Aboga</strong>, a project and operations leader with experience supporting virtual teams, client delivery, and internal systems. Since joining Level 9 Virtual in 2020, I’ve worked across project management and operations—connecting client needs with team execution, process design, and continuous improvement.</p>
+        <p class="about-note" style="margin-top:18px">My approach is practical: understand the problem, define a workable process, make responsibilities clear, and improve the system without adding unnecessary complexity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">Services</div><h2>Practical support for the work behind your business</h2></div>
+        <p class="section-intro">A blend of delivery leadership, operational thinking, and hands-on systems improvement.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="num">01 / DELIVERY</div><h3>Project & Client Management</h3><p>Translate client goals into scoped tasks, clear timelines, coordinated execution, quality review, and dependable communication.</p></article>
+        <article class="card"><div class="num">02 / OPERATIONS</div><h3>Process & SOP Design</h3><p>Document repeatable workflows, clarify handoffs, reduce ambiguity, and help teams operate consistently.</p></article>
+        <article class="card"><div class="num">03 / SYSTEMS</div><h3>Product & Workflow Improvement</h3><p>Turn operational pain points into structured requirements, user stories, acceptance criteria, and phased enhancements.</p></article>
+        <article class="card"><div class="num">04 / AUTOMATION</div><h3>AI-Enabled Workflows</h3><p>Explore practical AI and automation use cases, with attention to permissions, human review, and operational safeguards.</p></article>
+        <article class="card"><div class="num">05 / PEOPLE</div><h3>Team Performance & Support</h3><p>Support virtual assistants and project teams through feedback systems, performance visibility, and clear expectations.</p></article>
+        <article class="card"><div class="num">06 / CLIENT SUCCESS</div><h3>Retention & Service Recovery</h3><p>Identify client concerns, develop thoughtful options, and protect long-term relationships through honest, solution-focused communication.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">How I help</div><h2>From operational mess to a workable system</h2></div>
+        <p class="section-intro">Representative work based on my experience. Details are generalized to protect internal and client information.</p>
+      </div>
+      <div class="case-grid">
+        <article class="case">
+          <span class="case-tag">Systems & Product Operations</span>
+          <h3>Turning operational needs into product requirements</h3>
+          <p>Helped shape improvements to an internal operations platform by converting team feedback and recurring workflow issues into actionable development requirements.</p>
+          <ul><li>Defined user scenarios, expected behavior, and acceptance criteria</li><li>Prioritized phased changes to reduce implementation risk</li><li>Supported validation and feedback after release</li></ul>
+        </article>
+        <article class="case">
+          <span class="case-tag">Workflow & Governance</span>
+          <h3>Improving visibility across task delivery</h3>
+          <p>Designed process concepts to make task scope, approvals, ownership, and changes easier to track throughout delivery.</p>
+          <ul><li>Clarified review and approval checkpoints</li><li>Introduced structured status and exception handling</li><li>Focused on traceability without exposing internal notes</li></ul>
+        </article>
+        <article class="case">
+          <span class="case-tag">Performance & Team Enablement</span>
+          <h3>Building evidence-based performance visibility</h3>
+          <p>Contributed to performance reporting concepts that emphasize task-level evidence and useful feedback rather than simplistic rankings.</p>
+          <ul><li>Organized evaluation dimensions and supporting evidence</li><li>Considered access control and data separation</li><li>Designed for awareness and coaching conversations</li></ul>
+        </article>
+        <article class="case">
+          <span class="case-tag">Client Success & Retention</span>
+          <h3>Creating practical paths to continued service</h3>
+          <p>Worked through cancellation and underutilization concerns by aligning client needs with transparent service options and clear expectations.</p>
+          <ul><li>Reviewed account context and utilization</li><li>Prepared tailored, low-pressure communication</li><li>Balanced client trust with operational sustainability</li></ul>
+        </article>
+      </div>
+      <p class="disclaimer">These summaries describe areas of contribution, not confidential client deliverables. Specific results and metrics can be added where they are approved for public use.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">My working method</div><h2>Structured, collaborative, iterative</h2></div>
+        <p class="section-intro">I aim for solutions that are clear enough to execute and flexible enough to improve.</p>
+      </div>
+      <div class="method-grid">
+        <div class="method"><h3>Understand</h3><p>Listen to users, review the workflow, and identify the actual constraint.</p></div>
+        <div class="method"><h3>Define</h3><p>Agree on scope, ownership, success criteria, and risks.</p></div>
+        <div class="method"><h3>Implement</h3><p>Coordinate people and tools through a practical, phased plan.</p></div>
+        <div class="method"><h3>Improve</h3><p>Review evidence, gather feedback, and refine what is working.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">Capabilities</div><h2>Tools and disciplines</h2></div></div>
+      <div class="skill-wrap">
+        <span class="skill">Project Management</span><span class="skill">Operations Management</span><span class="skill">SOPs & Documentation</span><span class="skill">Requirements Writing</span><span class="skill">Acceptance Criteria</span><span class="skill">Process Mapping</span><span class="skill">Client Communication</span><span class="skill">Virtual Team Coordination</span><span class="skill">KPI & Dashboard Design</span><span class="skill">AI Workflow Planning</span><span class="skill">API & Integration Concepts</span><span class="skill">Change Management</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-box">
+      <div><div class="kicker">Work with Ace</div><h2>Ready to make your business easier to manage?</h2><p>Tell me what’s slowing your team down. We can identify what needs structure, what can be simplified, and what a practical next step looks like.</p></div>
+      <div><a class="btn" href="mailto:YOUR_EMAIL@example.com?subject=Let%27s%20Improve%20My%20Operations">Contact Ace</a><p style="font-size:.82rem;margin-top:14px">Update this link with your preferred business email before publishing.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="year">2026</span> Ace Aboga</span><span>Project Management · Operations · Systems Improvement</span></div></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
